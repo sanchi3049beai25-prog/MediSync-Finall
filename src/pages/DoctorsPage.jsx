@@ -1,8 +1,10 @@
 import Doctors from '../components/Doctors.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useEffect } from 'react'
 
 function DoctorsPage() {
-  useDocumentTitle('Our Doctors — MediSync')
+  useEffect(() => {
+    document.title = 'Our Doctors — MediSync'
+  }, [])
 
   return (
     <div className="page-top-spacer">

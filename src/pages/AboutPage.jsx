@@ -1,9 +1,11 @@
 import About from '../components/About.jsx'
 import Stats from '../components/Stats.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useEffect } from 'react'
 
 function AboutPage() {
-  useDocumentTitle('About — MediSync')
+  useEffect(() => {
+    document.title = 'About — MediSync'
+  }, [])
 
   return (
     <div className="page-top-spacer">

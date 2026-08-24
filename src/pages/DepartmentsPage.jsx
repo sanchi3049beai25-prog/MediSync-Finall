@@ -1,8 +1,10 @@
 import Departments from '../components/Departments.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useEffect } from 'react'
 
 function DepartmentsPage() {
-  useDocumentTitle('Departments — MediSync')
+  useEffect(() => {
+    document.title = 'Departments — MediSync'
+  }, [])
 
   return (
     <div className="page-top-spacer">

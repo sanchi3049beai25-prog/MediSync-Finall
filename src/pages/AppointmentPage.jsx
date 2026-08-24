@@ -1,8 +1,10 @@
 import AppointmentForm from '../components/AppointmentForm.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useEffect } from 'react'
 
 function AppointmentPage() {
-  useDocumentTitle('Book an Appointment — MediSync')
+  useEffect(() => {
+    document.title = 'Book an Appointment — MediSync'
+  }, [])
 
   return <AppointmentForm />
 }

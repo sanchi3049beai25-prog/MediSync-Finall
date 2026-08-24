@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 
 const departments = [
   'Cardiac Sciences',
@@ -21,16 +21,16 @@ function AppointmentForm() {
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
 
-  // Ref: a direct handle to the actual <input> DOM node, so we can call the
-  // browser's native .focus() on it — a small, explicit DOM manipulation
-  // example that sits alongside React's normal state-driven rendering.
-  const nameInputRef = useRef(null)
-
-  // useEffect: runs once after the form first mounts, and focuses the name
-  // field so the patient can start typing immediately.
+  // DOM MANIPULATION + useEffect: runs on mount, and again every time
+  // `submitted` changes back to false (i.e. after "Book another"). It reaches
+  // directly into the real DOM to find the name input and call the native
+  // .focus() on it, so the patient can start typing right away.
   useEffect(() => {
-    nameInputRef.current?.focus()
-  }, [])
+    const nameInput = document.getElementById('patient-name')
+    if (nameInput) {
+      nameInput.focus()
+    }
+  }, [submitted])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -45,8 +45,6 @@ function AppointmentForm() {
   const handleBookAnother = () => {
     setForm(initialForm)
     setSubmitted(false)
-    // Move focus back to the name field for the next booking (DOM manipulation again)
-    nameInputRef.current?.focus()
   }
 
   return (
@@ -81,10 +79,10 @@ function AppointmentForm() {
             </div>
           ) : (
             <>
-              <label>
+              <label htmlFor="patient-name">
                 Full name
                 <input
-                  ref={nameInputRef}
+                  id="patient-name"
                   type="text"
                   name="name"
                   value={form.name}

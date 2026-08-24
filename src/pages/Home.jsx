@@ -6,10 +6,14 @@ import Departments from '../components/Departments.jsx'
 import Doctors from '../components/Doctors.jsx'
 import Testimonials from '../components/Testimonials.jsx'
 import PatientApp from '../components/PatientApp.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useEffect } from 'react'
 
 function Home() {
-  useDocumentTitle('MediSync — Smart Hospital Management')
+  // useEffect + DOM manipulation: sets the browser tab title directly via
+  // the native document.title property whenever this page is shown.
+  useEffect(() => {
+    document.title = 'MediSync — Smart Hospital Management'
+  }, [])
 
   return (
     <>
