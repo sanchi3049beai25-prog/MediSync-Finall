@@ -42,6 +42,20 @@ src/
 they render a shortened version with a "View all" link; on their own page they
 render everything.
 
+## React concepts used (intentionally kept to this list)
+
+- **JSX** — every component's markup
+- **Functional components** — no class components anywhere
+- **Props** — e.g. `<About preview />` vs `<About />`
+- **State** — `useState` in `Navbar.jsx` (menu open/close) and `AppointmentForm.jsx` (form fields)
+- **useEffect** — sets `document.title` per page, and focuses the name field in the appointment form
+- **Routing** — `react-router-dom`: `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`, `Outlet`
+- **DOM manipulation** — `document.title = ...` and `document.getElementById('patient-name').focus()`, both called directly from inside `useEffect`
+
+No `useRef`, no custom hooks, no `useContext`/`useReducer`, and no state-management
+libraries are used — everything is deliberately built with just the topics above.
+
+
 ## Notes
 
 - Images load from Unsplash at runtime — no binary assets bundled.
